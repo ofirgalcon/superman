@@ -1,0 +1,9 @@
+type: scrollbox
+widget_id: superman-workflowzerodatemacosversion-scrollbox-widget
+api_url: /module/superman/get_list/workflowzerodatemacosversion
+i18n_title: superman.widget.workflowzerodatemacosversion_title
+i18n_tooltip: "Superman workflow zero date macOS version distribution. version and count."
+icon: fa-laptop
+listing_link: /show/listing/superman/superman
+search_key: label
+badge: count

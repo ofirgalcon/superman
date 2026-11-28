@@ -1,0 +1,61 @@
+i18n_title: superman.listing.title
+not_null_column: superman.version
+js_link: module/superman/js/superman
+table:
+    -   column: machine.computer_name
+        i18n_header: listing.computername
+        formatter: clientDetail
+        tab_link: superman
+    -   column: reportdata.serial_number
+        i18n_header: serial
+    -   column: reportdata.long_username
+        i18n_header: username
+    -   column: superman.enabled
+        i18n_header: superman.column.enabled
+        filter: enabled_filter
+        formatter: supermanEnabledYesNo
+    # -   column: superman.macosnewestversioncache
+    #     i18n_header: superman.column.macosnewestversioncache
+    -   column: machine.os_version
+        i18n_header: superman.column.installed_version
+        formatter: osVersion
+    # -   column: superman.workflowzerodatemacosversion
+    #     i18n_header: superman.column.workflowzerodatemacosversion
+    -   column: superman.workflowtarget
+        i18n_header: superman.column.workflowtarget
+        filter: workflowtarget_filter
+        formatter: supermanBlankZero
+
+    -   column: reportdata.timestamp
+        i18n_header: listing.checkin
+        formatter: timestampToMoment
+    -   column: superman.statustimestamp
+        i18n_header: superman.column.statustimestamp    
+    -   column: superman.workflowzerodateautomatic
+        i18n_header: superman.column.workflowzerodateautomatic
+    -   column: superman.deadlinedayssoftdate
+        i18n_header: superman.column.deadlinedayssoftdate
+        filter: deadlinedayssoftdate_filter
+    -   column: superman.deadlinedaysharddate
+        i18n_header: superman.column.deadlinedaysharddate
+    -   column: superman.shortstatus
+        i18n_header: superman.column.shortstatus
+        filter: shortstatus_filter
+        formatter: formatTableCellStatus    
+    -   column: superman.superstatus
+        i18n_header: superman.column.superstatus
+    -   column: superman.schedulezerodaterelease
+        i18n_header: superman.column.schedulezerodaterelease
+        filter: schedulezerodaterelease_filter
+        formatter: supermanYesNo
+    -   column: superman.installmacosmajortarget
+        i18n_header: superman.column.installmacosmajortarget
+        filter: installmacosmajortarget_filter
+    -   column: superman.authaskusertosavepassword
+        i18n_header: superman.column.authaskusertosavepassword
+        filter: authaskusertosavepassword_filter
+        formatter: supermanYesNo
+    -   column: superman.version
+        i18n_header: superman.column.version
+        filter: version_filter
+

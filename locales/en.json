@@ -1,0 +1,58 @@
+{
+    "column": {
+        "enabled": "Enabled",
+        "superstatus": "Status",
+        "shortstatus": "Status",
+        "version": "Version",
+        "installed_version": "Installed macOS",
+        "macosnewestversioncache": "macOS Newest Version Cache",
+        "macosnewestmarketingnamecache": "macOS Newest Marketing Name Cache",
+        "nextautolaunch": "Next Auto Launch",
+        "workflowzerodateautomatic": "Zero Date",
+        "workflowzerodatemacosversion": "Zero Date Version",
+        "downloadedmacosasulabel": "Downloaded macOS",
+        "dloadedmacosasulaststartup": "Downloaded macOS Last Startup",
+        "deadlinedaysfocus": "Deadline Days Focus",
+        "deadlinedayshard": "Deadline Days Hard",
+        "deadlinedayssoft": "Deadline Days Soft",
+        "authaskusertosavepassword": "Ask User To Save Password",
+        "installmacosmajorupgrades": "Install MacOS Major Upgrades",
+        "installnonsystemupdateswithoutrestarting": "Install Non-System Updates Without Restarting",
+        "installrapidsecurityresponses": "Install Rapid Security Responses",
+        "workflowtarget": "Pending Updates",
+        "deadlinedayssoftdate": "Soft Deadline",
+        "deadlinedaysharddate": "Hard Deadline",
+        "statustimestamp": "Last Run",
+        "schedulezerodaterelease" : "Apple Zero Date",
+        "installmacosmajortarget": "Major Version Target",
+        "superlog": "Super Log"
+    },
+    "listing": {
+        "title": "Superman"
+    },
+    "report": {
+        "title": "Superman Report"
+    },
+    "title": "Superman",
+    "widget": {
+        "superstatus_title": "Status",
+        "shortstatus_title": "Superman Status",
+        "shortstatus_tooltip": "Buckets from SuperStatus prefixes: Failed, Complete, Inactive, Pending, Dialog, Running.",
+        "enabled": "Superman Enabled",
+        "version_title": "Superman Version",
+        "current_macos_title": "Current macOS",
+        "macosnewestversioncache_title": "macOS Newest Version Cache",
+        "macosnewestmarketingnamecache_title": "macOS Newest Available",
+        "nextautolaunch_title": "Next Auto Launch",
+        "workflowzerodatemacosversion_title": "Zero Date Version",
+        "workflowzerodateautomatic": "Zero Date",
+        "workflowzerodatemacosversion": "Zero Date Version",
+        "downloadedmacosasulabel": "Downloaded macOS",
+        "dloadedmacosasulaststartup": "Downloaded macOS Last Startup",
+        "authaskusertosavepassword": "Ask User To Save Password",
+        "workflowtarget_title": "Pending Updates",
+        "schedulezerodaterelease" : "Apple Zero Date",
+        "installmacosmajortarget": "Major Version Target",
+        "deadlinedayssoftdate_title": "Soft Deadlines"
+    }
+}

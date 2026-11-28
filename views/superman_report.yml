@@ -1,0 +1,18 @@
+# col-lg-4 (3/row). Buttons together.
+row1:
+  # Config / gates
+  superman_enabled:
+  superman_auth:
+  superman_schedulezerodaterelease:
+row2:
+  # Current OS / pending / deadlines
+  superman_current_macos:
+  superman_targetmacosversion:
+  superman_deadlinedayssoftdate:
+row3:
+  # Major target / status / Superman version
+  superman_installmacosmajortarget:
+  superman_shortstatus:
+  superman_version:
+  # superman_macosnewestmarketingnamecache:
+  # superman_workflowzerodatemacosversion:

@@ -1,0 +1,16 @@
+type: button
+widget_id: superman-auth_enabled-button-widget
+api_url: /module/superman/get_list_boolean/authaskusertosavepassword
+i18n_title: superman.widget.authaskusertosavepassword
+i18n_tooltip: "Superman authentication status. Red: authentication disabled, Green: enabled."
+icon: fa-check-circle
+listing_link: /show/listing/superman/superman
+buttons:
+  - label: "0"
+    i18n_label: off
+    class: btn-danger
+    search_component: auth_off
+  - label: "1"
+    i18n_label: on
+    class: btn-success
+    search_component: auth_on

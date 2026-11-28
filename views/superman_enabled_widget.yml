@@ -1,0 +1,20 @@
+type: button
+widget_id: superman-enabled-button-widget
+api_url: /module/superman/get_list_boolean/enabled
+i18n_title: superman.widget.enabled
+i18n_tooltip: "On when relaunch is scheduled. Off when disabled. Unknown when not yet reported."
+icon: fa-power-off
+listing_link: /show/listing/superman/superman
+buttons:
+  - label: "0"
+    i18n_label: off
+    class: btn-danger
+    search_component: enabled_off
+  - label: "1"
+    i18n_label: on
+    class: btn-success
+    search_component: enabled_on
+  - label: "unknown"
+    i18n_label: unknown
+    class: btn-default
+    search_component: enabled_unknown

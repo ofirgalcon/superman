@@ -1,0 +1,16 @@
+type: button
+widget_id: superman-sofa_enabled-button-widget
+api_url: /module/superman/get_list_boolean/schedulezerodaterelease
+i18n_title: superman.widget.schedulezerodaterelease
+i18n_tooltip: "Red: local zero date. Green: Apple release zero date."
+icon: fa-calendar-check-o
+listing_link: /show/listing/superman/superman
+buttons:
+  - label: "0"
+    i18n_label: off
+    class: btn-danger
+    search_component: local_zero_date
+  - label: "1"
+    i18n_label: on
+    class: btn-success
+    search_component: apple_zero_date

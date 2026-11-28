@@ -1,0 +1,10 @@
+type: scrollbox
+widget_id: superman-workflowtarget-scrollbox-widget
+api_url: /module/superman/get_list/workflowtarget
+i18n_title: superman.widget.workflowtarget_title
+i18n_tooltip: "Superman workflow target distribution. target version and count."
+icon: fa-apple
+listing_link: /show/listing/superman/superman
+search_key: label
+search_prefix: "workflowtarget="
+badge: count
