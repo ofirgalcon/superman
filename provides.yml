@@ -33,5 +33,7 @@ widgets:
         view: superman_installmacosmajortarget_widget
     superman_deadlinedayssoftdate:
         view: superman_deadlinedayssoftdate_widget
+    superman_deadlinedaysharddate:
+        view: superman_deadlinedaysharddate_widget
     superman_current_macos:
         view: superman_current_macos_widget

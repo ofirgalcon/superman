@@ -88,6 +88,10 @@ var deadlinedayssoftdate_filter = function(colNumber, d){
     supermanColumnEqualsFilter('deadlinedayssoftdate=', colNumber, d);
 }
 
+var deadlinedaysharddate_filter = function(colNumber, d){
+    supermanColumnEqualsFilter('deadlinedaysharddate=', colNumber, d);
+}
+
 var shortstatus_filter = function(colNumber, d){
     supermanColumnEqualsFilter('shortstatus=', colNumber, d);
 }

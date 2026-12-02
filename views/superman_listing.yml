@@ -33,11 +33,18 @@ table:
         i18n_header: superman.column.statustimestamp    
     -   column: superman.workflowzerodateautomatic
         i18n_header: superman.column.workflowzerodateautomatic
+    -   column: superman.deadlinedaysfocus
+        i18n_header: superman.column.deadlinedaysfocus
+    -   column: superman.deadlinedayssoft
+        i18n_header: superman.column.deadlinedayssoft
+    -   column: superman.deadlinedayshard
+        i18n_header: superman.column.deadlinedayshard
     -   column: superman.deadlinedayssoftdate
         i18n_header: superman.column.deadlinedayssoftdate
         filter: deadlinedayssoftdate_filter
     -   column: superman.deadlinedaysharddate
         i18n_header: superman.column.deadlinedaysharddate
+        filter: deadlinedaysharddate_filter
     -   column: superman.shortstatus
         i18n_header: superman.column.shortstatus
         filter: shortstatus_filter

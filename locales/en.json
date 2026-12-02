@@ -53,6 +53,7 @@
         "workflowtarget_title": "Pending Updates",
         "schedulezerodaterelease" : "Apple Zero Date",
         "installmacosmajortarget": "Major Version Target",
-        "deadlinedayssoftdate_title": "Soft Deadlines"
+        "deadlinedayssoftdate_title": "Soft Deadlines",
+        "deadlinedaysharddate_title": "Hard Deadlines"
     }
 }

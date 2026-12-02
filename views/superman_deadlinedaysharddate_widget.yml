@@ -1,0 +1,9 @@
+type: scrollbox
+widget_id: superman-deadlinedaysharddate-scrollbox-widget
+api_url: /module/superman/get_list/deadlinedaysharddate
+i18n_title: superman.widget.deadlinedaysharddate_title
+icon: fa-calendar
+listing_link: /show/listing/superman/superman
+search_key: label
+search_prefix: "deadlinedaysharddate="
+badge: count

@@ -5,12 +5,13 @@ row1:
   superman_auth:
   superman_schedulezerodaterelease:
 row2:
-  # Current OS / pending / deadlines
+  # Current OS / deadlines
   superman_current_macos:
-  superman_targetmacosversion:
   superman_deadlinedayssoftdate:
+  superman_deadlinedaysharddate:
 row3:
-  # Major target / status / Superman version
+  # Pending / major target / status / version
+  superman_targetmacosversion:
   superman_installmacosmajortarget:
   superman_shortstatus:
   superman_version:
