@@ -4,7 +4,7 @@
 # Compatible with super 5.x (/Library/Management/super) and 6.x
 # (/Library/Application Support/super + /Library/Preferences).
 # Author: Ofir
-# Version: 10
+# Version: 12
 
 # --- Configuration ---
 SCRIPT_DIR=$(dirname "$0")
@@ -158,6 +158,7 @@ write_output() {
 }
 
 # Normalize super date strings (ISO and super's YYYY-MM-DD:hh:mm[:ss]).
+# Fill omitted time fields with 00 — macOS date otherwise uses the current clock.
 normalize_super_date() {
     local raw="$1"
     local out=""
@@ -165,7 +166,14 @@ normalize_super_date() {
 
     [[ -z "${raw}" ]] && return 0
 
-    for fmt in "%Y-%m-%dT%H:%M:%S" "%Y-%m-%d:%H:%M:%S" "%Y-%m-%d:%H:%M" "%Y-%m-%dT%H:%M:%SZ"; do
+    # Super uses YYYY-MM-DD:hh:mm[:ss] (colons throughout).
+    if [[ "${raw}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        raw="${raw}:00:00:00"
+    elif [[ "${raw}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}:[0-9]{2}:[0-9]{2}$ ]]; then
+        raw="${raw}:00"
+    fi
+
+    for fmt in "%Y-%m-%dT%H:%M:%S" "%Y-%m-%d:%H:%M:%S" "%Y-%m-%dT%H:%M:%SZ"; do
         out=$(date -j -f "${fmt}" "${raw}" "+%Y-%m-%d %H:%M:%S" 2>/dev/null) && {
             echo "${out}"
             return 0
@@ -329,8 +337,9 @@ install_rapid_responses=$(prefs_value_any InstallMacOSBSIUpdates InstallRapidSec
 # v6: ScheduleZeroDateRelease removed (SOFA-integrated); still report if present on 5.x / legacy profiles
 schedule_zero_date_release=$(prefs_value ScheduleZeroDateRelease || echo "0")
 workflow_target=$(prefs_value WorkflowTarget)
-soft_deadline_date=$(prefs_value DeadlineDaysSoftDate)
-hard_deadline_date=$(prefs_value DeadlineDaysHardDate)
+# Absolute date deadlines (not days-from-zero). Keys are DeadlineDate*, not DeadlineDays*Date.
+soft_deadline_date=$(normalize_super_date "$(prefs_value DeadlineDateSoft)")
+hard_deadline_date=$(normalize_super_date "$(prefs_value DeadlineDateHard)")
 
 # Extract and remove timestamp from superstatus
 # Super writes: "$(date +"%a %b %d %T"): <message>" via log_status().
