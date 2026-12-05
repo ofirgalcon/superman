@@ -1,7 +1,7 @@
 S.U.P.E.R.M.A.N. Module
 =======================
 
-Reports S.U.P.E.R.M.A.N. (super) macOS update enforcement status, workflow targets, deadlines, and related prefs.
+Reports [S.U.P.E.R.M.A.N. (super)](https://github.com/Macjutsu/super) macOS update enforcement status, workflow targets, deadlines, and related prefs. Module source: [ofirgalcon/superman](https://github.com/ofirgalcon/superman).
 
 Data can be viewed under the Superman tab on the client details page, the Superman listing, or Superman report widgets.
 
