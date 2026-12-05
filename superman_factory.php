@@ -2,7 +2,7 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 $factory->define(Superman_model::class, function (Faker\Generator $faker) {
-    // Match shortstatus buckets produced by scripts/superman.sh
+    // Match shortstatus buckets produced by Superman_model::deriveShortStatus()
     $shortStatuses = [
         'Complete',
         'Failed',
@@ -10,6 +10,13 @@ $factory->define(Superman_model::class, function (Faker\Generator $faker) {
         'Pending',
         'Deferred',
         'Authentication',
+        'Storage',
+        'Power Required',
+        'No User',
+        'Check Failed',
+        'Download Failed',
+        'Install Failed',
+        'Installer Failed',
         'Dialog',
         'Download',
         'Running',
@@ -23,7 +30,14 @@ $factory->define(Superman_model::class, function (Faker\Generator $faker) {
         'Inactive' => 'Inactive: Configuration mode complete. The super workflow is not scheduled to automatically relaunch. You must run super again to start a workflow.',
         'Pending' => 'Pending: Network unavailable, trying again in 60 minutes.',
         'Deferred' => 'Pending: User chose to defer for 60 minutes.',
-        'Authentication' => 'Pending: Configured authentication workflow is not currently possible, trying again in 60 minutes.',
+        'Authentication' => 'Running: Dialog user authentication.',
+        'Storage' => 'Running: Dialog insufficient storage.',
+        'Power Required' => 'Running: Dialog power required.',
+        'No User' => 'Pending: Configured authentication workflow is not currently possible, trying again in 60 minutes.',
+        'Check Failed' => 'Pending: Checking for macOS software status workflow failed, trying again in 60 minutes.',
+        'Download Failed' => 'Pending: Download macOS update/upgrade workflow failed, trying again in 60 minutes.',
+        'Install Failed' => 'Pending: Installation of macOS update/upgrade via softwareupdate failed, trying again in 60 minutes.',
+        'Installer Failed' => 'Pending: Installation of macOS installer application failed, trying again in 60 minutes.',
         'Dialog' => 'Running: Dialog user choice.',
         'Download' => 'Running: softwareupdate: Starting macOS Sequoia 15.3 download workflow.',
         'Running' => 'Running: Installation workflow.',

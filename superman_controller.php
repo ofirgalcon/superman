@@ -100,6 +100,13 @@ class Superman_controller extends Module_controller
             case 'Failed':
                 return 'danger';
             case 'Authentication':
+            case 'Storage':
+            case 'Power Required':
+            case 'No User':
+            case 'Check Failed':
+            case 'Download Failed':
+            case 'Install Failed':
+            case 'Installer Failed':
                 return 'warning';
             case 'Deferred':
             case 'Dialog':

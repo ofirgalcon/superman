@@ -81,6 +81,11 @@ class Superman_processor extends Processor
             }
         }
 
+        // shortstatus is derived server-side from superstatus (ignore client-sent value).
+        $superstatus = isset($modelData['superstatus']) ? (string) $modelData['superstatus'] : '';
+        $short = Superman_model::deriveShortStatus($superstatus);
+        $modelData['shortstatus'] = ($short === '') ? null : $short;
+
         Superman_model::updateOrCreate(
             ['serial_number' => $this->serial_number], $modelData
         );

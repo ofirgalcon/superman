@@ -9,7 +9,7 @@ Data can be viewed under the Superman tab on the client details page, the Superm
 
 * enabled - BOOLEAN - Installed and LaunchDaemon loaded, unless `NextAutoLaunch` is `FALSE`/`false` (relaunch disabled). Empty schedule still counts as On (matches super-starter).
 * superstatus - TEXT - Full status payload
-* shortstatus - VARCHAR(255) - Short status from SuperStatus prefixes (Complete, Failed, Inactive, Pending, Deferred, Authentication, Dialog, Download, Running, Startup, Other)
+* shortstatus - VARCHAR(255) - Derived server-side from SuperStatus (Complete, Failed, Inactive, Pending, Deferred, Authentication, Storage, Power Required, No User, Check Failed, Download Failed, Install Failed, Installer Failed, Dialog, Download, Running, Startup, Other)
 * version - VARCHAR(255) - Superman version
 * macosnewestversioncache - VARCHAR(255) - Newest macOS version cache
 * macosnewestmarketingnamecache - VARCHAR(255) - Newest macOS marketing name cache

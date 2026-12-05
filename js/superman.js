@@ -6,7 +6,7 @@ var supermanBlankZero = function(colNumber, row){
     }
 }
 
-// Bootstrap label class for shortstatus buckets derived by the client script.
+// Bootstrap label class for shortstatus buckets derived server-side from SuperStatus.
 var supermanShortStatusClass = function(value) {
     switch (value) {
         case 'Complete':
@@ -14,6 +14,13 @@ var supermanShortStatusClass = function(value) {
         case 'Failed':
             return 'danger';
         case 'Authentication':
+        case 'Storage':
+        case 'Power Required':
+        case 'No User':
+        case 'Check Failed':
+        case 'Download Failed':
+        case 'Install Failed':
+        case 'Installer Failed':
             return 'warning';
         case 'Deferred':
         case 'Dialog':

@@ -37,7 +37,7 @@
     "widget": {
         "superstatus_title": "Status",
         "shortstatus_title": "Superman Status",
-        "shortstatus_tooltip": "Buckets from SuperStatus prefixes: Failed, Complete, Inactive, Pending, Dialog, Running.",
+        "shortstatus_tooltip": "Buckets from SuperStatus: Failed, auth/power/storage warnings, install failures, Pending, Dialog, Running.",
         "enabled": "Superman Enabled",
         "version_title": "Superman Version",
         "current_macos_title": "Current macOS",

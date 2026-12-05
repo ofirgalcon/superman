@@ -4,7 +4,7 @@
 # Compatible with super 5.x (/Library/Management/super) and 6.x
 # (/Library/Application Support/super + /Library/Preferences).
 # Author: Ofir
-# Version: 12
+# Version: 15
 
 # --- Configuration ---
 SCRIPT_DIR=$(dirname "$0")
@@ -183,77 +183,7 @@ normalize_super_date() {
     echo "${raw}"
 }
 
-# Map SuperStatus to a shortstatus bucket.
-# Accepts body with or without the leading "Day Mon DD HH:MM:SS: " timestamp.
-# Prefer super's own prefixes (Inactive Error / Inactive / Pending / Running).
-# Order matters: Complete before Inactive/Pending; Inactive Error before Inactive.
-derive_short_status() {
-    local status="${1:-}"
-
-    if [[ -z "${status}" ]]; then
-        echo ""
-        return 0
-    fi
-
-    # Tolerate unstripped SuperStatus (older clients / direct prefs dumps).
-    if [[ "${status}" =~ ^([A-Za-z]{3}\ [A-Za-z]{3}\ [0-9]{2}\ [0-9]{2}:[0-9]{2}:[0-9]{2}) ]]; then
-        status="${status#"${BASH_REMATCH[1]}: "}"
-    fi
-
-    if [[ -z "${status}" ]]; then
-        echo ""
-        return 0
-    fi
-    if [[ "${status}" == *"Full super workflow complete!"* ]]; then
-        echo "Complete"
-        return 0
-    fi
-    if [[ "${status}" == "Inactive Error:"* ]]; then
-        echo "Failed"
-        return 0
-    fi
-    if [[ "${status}" == "Inactive:"* ]]; then
-        echo "Inactive"
-        return 0
-    fi
-    if [[ "${status}" == "Running:"* ]]; then
-        if [[ "${status}" == *"Dialog"* ]]; then
-            echo "Dialog"
-        elif [[ "${status}" == *"Startup workflow"* ]]; then
-            echo "Startup"
-        elif [[ "${status}" == *[Dd]ownload* ]]; then
-            echo "Download"
-        else
-            echo "Running"
-        fi
-        return 0
-    fi
-    if [[ "${status}" == "Pending:"* ]]; then
-        if [[ "${status}" == *"User chose to defer"* ]] || \
-           [[ "${status}" == *"automatically chose to defer"* ]] || \
-           [[ "${status}" == *"Automatic user focus deferral"* ]] || \
-           [[ "${status}" == *"Automatic deferred start"* ]] || \
-           [[ "${status}" == *"schedule workflow active deferral"* ]]; then
-            echo "Deferred"
-        elif [[ "${status}" == *[Aa]uthentication* ]]; then
-            echo "Authentication"
-        else
-            echo "Pending"
-        fi
-        return 0
-    fi
-
-    # Legacy / unexpected strings without super prefixes
-    case "${status}" in
-        *fail*|*unavailable*|*Error:*) echo "Failed" ;;
-        *[Aa]uthentication*)           echo "Authentication" ;;
-        *Dialog*)                      echo "Dialog" ;;
-        *[Dd]efer*)                    echo "Deferred" ;;
-        *[Dd]ownload*)                 echo "Download" ;;
-        *"Startup workflow"*)          echo "Startup" ;;
-        *)                             echo "Other" ;;
-    esac
-}
+# shortstatus is derived server-side from superstatus (Superman_model::deriveShortStatus).
 
 # Best-effort newest macOS from SOFA cache when preference caches are absent (common on 6.x).
 sofa_macos_latest_field() {
@@ -351,9 +281,6 @@ else
     status_timestamp=""
 fi
 
-# --- Status Determination ---
-short_status=$(derive_short_status "${super_status}")
-
 # --- Log Collection ---
 MAX_SUPER_LOG_BYTES=60000
 super_log=""
@@ -381,7 +308,6 @@ fi
     write_output "enabled" "${enabled}"
     write_output "superstatus" "${super_status}"
     write_output "statustimestamp" "${status_timestamp}"
-    write_output "shortstatus" "${short_status}"
     write_output "version" "${version}"
     write_output "macosnewestversioncache" "${macos_version_cache}"
     write_output "macosnewestmarketingnamecache" "${macos_marketing_cache}"
