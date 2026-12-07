@@ -18,13 +18,14 @@
         "authaskusertosavepassword": "Ask User To Save Password",
         "installmacosmajorupgrades": "Install MacOS Major Upgrades",
         "installnonsystemupdateswithoutrestarting": "Install Non-System Updates Without Restarting",
-        "installrapidsecurityresponses": "Install Rapid Security Responses",
+        "installrapidsecurityresponses": "Install BSI Updates",
         "workflowtarget": "Pending Updates",
         "deadlinedayssoftdate": "Soft Deadline",
         "deadlinedaysharddate": "Hard Deadline",
         "statustimestamp": "Last Run",
         "schedulezerodaterelease" : "Apple Zero Date",
         "installmacosmajortarget": "Major Version Target",
+        "workflowonlyddmenforcement": "DDM Enforcement Only",
         "superlog": "Super Log"
     },
     "listing": {
@@ -37,7 +38,7 @@
     "widget": {
         "superstatus_title": "Status",
         "shortstatus_title": "Superman Status",
-        "shortstatus_tooltip": "Buckets from SuperStatus: Failed, auth/power/storage warnings, install failures, Pending, Dialog, Running.",
+        "shortstatus_tooltip": "Buckets from SuperStatus: Failed, auth/power/storage warnings, DDM, install failures, Pending, Dialog, Running.",
         "enabled": "Superman Enabled",
         "version_title": "Superman Version",
         "current_macos_title": "Current macOS",
@@ -53,6 +54,8 @@
         "workflowtarget_title": "Pending Updates",
         "schedulezerodaterelease" : "Apple Zero Date",
         "installmacosmajortarget": "Major Version Target",
+        "workflowonlyddmenforcement": "DDM Enforcement Only",
+        "workflowonlyddmenforcement_tooltip": "On when Super waits for a pending enforced macOS update declaration before targeting updates.",
         "deadlinedayssoftdate_title": "Soft Deadlines",
         "deadlinedaysharddate_title": "Hard Deadlines"
     }

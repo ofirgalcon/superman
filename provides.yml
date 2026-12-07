@@ -29,6 +29,8 @@ widgets:
         view: superman_targetmacosversion_widget
     superman_schedulezerodaterelease:
         view: superman_schedulezerodaterelease_widget
+    superman_workflowonlyddmenforcement:
+        view: superman_workflowonlyddmenforcement_widget
     superman_installmacosmajortarget:
         view: superman_installmacosmajortarget_widget
     superman_deadlinedayssoftdate:

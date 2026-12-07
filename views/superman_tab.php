@@ -41,6 +41,7 @@ $(document).on('appReady', function(){
             'deadlinedayssoftdate',
             'deadlinedaysharddate',
             'schedulezerodaterelease',
+            'workflowonlyddmenforcement',
             'authaskusertosavepassword',
             'installmacosmajorupgrades',
             'installmacosmajortarget',
@@ -50,7 +51,7 @@ $(document).on('appReady', function(){
             'version'
         ];
         
-        // Permanent skip list
+        // Permanent skip list (legacy/empty on 6.x or shown elsewhere)
         var skipKeys = [
             'dloadedmacosasulaststartup',
             'macosnewestversioncache',
@@ -87,7 +88,8 @@ $(document).on('appReady', function(){
                 'installmacosmajorupgrades',
                 'installnonsystemupdateswithoutrestarting',
                 'installrapidsecurityresponses',
-                'schedulezerodaterelease'
+                'schedulezerodaterelease',
+                'workflowonlyddmenforcement'
             ].includes(key)) {
                 var on = val === true || val === 1 || val === '1';
                 var off = val === false || val === 0 || val === '0';

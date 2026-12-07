@@ -21,6 +21,7 @@ $factory->define(Superman_model::class, function (Faker\Generator $faker) {
         'Download',
         'Running',
         'Startup',
+        'DDM',
         'Other',
     ];
     $shortStatus = $faker->randomElement($shortStatuses);
@@ -42,6 +43,7 @@ $factory->define(Superman_model::class, function (Faker\Generator $faker) {
         'Download' => 'Running: softwareupdate: Starting macOS Sequoia 15.3 download workflow.',
         'Running' => 'Running: Installation workflow.',
         'Startup' => 'Running: Startup workflow.',
+        'DDM' => 'Monitoring: DDM: Enforced macOS 26.1 update.',
         'Other' => 'Unknown status string from older client.',
     ];
     $fmt = function ($weight, $from, $to, $format) use ($faker) {
@@ -72,7 +74,8 @@ $factory->define(Superman_model::class, function (Faker\Generator $faker) {
         'deadlinedayssoftdate' => $fmt(0.3, 'now', '+30 days', 'Y-m-d'),
         'deadlinedaysharddate' => $fmt(0.3, '+7 days', '+60 days', 'Y-m-d'),
         'statustimestamp' => $faker->date('D M d H:i:s'),
-        'schedulezerodaterelease' => $fmt(0.3, '-30 days', '+30 days', 'Y-m-d'),
+        'schedulezerodaterelease' => $faker->boolean(70) ? 1 : 0,
+        'workflowonlyddmenforcement' => $faker->boolean(20) ? 1 : 0,
         'installmacosmajortarget' => $faker->optional(0.3)->randomElement(['15', '26']),
         'superlog' => $faker->optional(0.2)->randomElement([
             'SUPER: Idle — no updates pending',

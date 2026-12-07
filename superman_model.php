@@ -34,6 +34,7 @@ class Superman_model extends Eloquent
       'statustimestamp',
       'schedulezerodaterelease',
       'installmacosmajortarget',
+      'workflowonlyddmenforcement',
       'superlog'
     ];
 
@@ -73,6 +74,7 @@ class Superman_model extends Eloquent
         }
         if (strpos($status, 'Installation of macOS update/upgrade via softwareupdate failed') !== false
             || strpos($status, 'macOS update/upgrade workflow failed') !== false
+            || strpos($status, 'Enforced macOS update workflow failed') !== false
         ) {
             return 'Install Failed';
         }
@@ -80,6 +82,13 @@ class Superman_model extends Eloquent
             || strpos($status, 'Installation of macOS major upgrade via installer application failed') !== false
         ) {
             return 'Installer Failed';
+        }
+
+        // 6.x DDM enforcement monitoring / scheduled enforcement.
+        if (strpos($status, 'Monitoring:') === 0
+            || strpos($status, 'Enforced macOS') !== false
+        ) {
+            return 'DDM';
         }
 
         if (strpos($status, 'Inactive Error:') === 0) {

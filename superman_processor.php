@@ -15,7 +15,8 @@ class Superman_processor extends Processor
             'installmacosmajorupgrades',
             'installnonsystemupdateswithoutrestarting',
             'installrapidsecurityresponses',
-            'schedulezerodaterelease'
+            'schedulezerodaterelease',
+            'workflowonlyddmenforcement'
         ];
 
         // Define integer fields (nullable columns)

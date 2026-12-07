@@ -1,0 +1,16 @@
+type: button
+widget_id: superman-workflowonlyddmenforcement-button-widget
+api_url: /module/superman/get_list_boolean/workflowonlyddmenforcement
+i18n_title: superman.widget.workflowonlyddmenforcement
+i18n_tooltip: "superman.widget.workflowonlyddmenforcement_tooltip"
+icon: fa-shield
+listing_link: /show/listing/superman/superman
+buttons:
+  - label: "0"
+    i18n_label: off
+    class: btn-danger
+    search_component: ddm_only_off
+  - label: "1"
+    i18n_label: on
+    class: btn-success
+    search_component: ddm_only_on

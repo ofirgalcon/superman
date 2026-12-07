@@ -4,7 +4,7 @@
 # Compatible with super 5.x (/Library/Management/super) and 6.x
 # (/Library/Application Support/super + /Library/Preferences).
 # Author: Ofir
-# Version: 15
+# Version: 16
 
 # --- Configuration ---
 SCRIPT_DIR=$(dirname "$0")
@@ -121,12 +121,37 @@ super_is_enabled() {
     return 0
 }
 
+# Read a key from a plist via defaults, with PlistBuddy fallback (defaults can
+# fail with "Domain not found" even when the file is readable).
+plist_read_key() {
+    local plist="$1"
+    local key="$2"
+    local value=""
+
+    [[ -z "${plist}" ]] && return 1
+    [[ ! -f "${plist}" ]] && return 1
+    [[ ! -r "${plist}" ]] && return 1
+
+    value=$(defaults read "${plist}" "${key}" 2>/dev/null)
+    if [[ $? -eq 0 ]]; then
+        echo "${value}"
+        return 0
+    fi
+
+    value=$(/usr/libexec/PlistBuddy -c "Print :${key}" "${plist}" 2>/dev/null)
+    if [[ $? -eq 0 ]]; then
+        echo "${value}"
+        return 0
+    fi
+    return 1
+}
+
 prefs_value() {
     local key="$1"
     local managed_value=""
 
     if [[ -f "${MANAGED_PREFS_FILE}" ]] && [[ -r "${MANAGED_PREFS_FILE}" ]]; then
-        managed_value=$(defaults read "${MANAGED_PREFS_FILE}" "${key}" 2>/dev/null)
+        managed_value=$(plist_read_key "${MANAGED_PREFS_FILE}" "${key}")
         if [[ $? -eq 0 ]]; then
             echo "${managed_value}"
             return 0
@@ -134,7 +159,7 @@ prefs_value() {
     fi
 
     if [[ -n "${PREFS_FILE}" ]]; then
-        defaults read "${PREFS_FILE}" "${key}" 2>/dev/null
+        plist_read_key "${PREFS_FILE}" "${key}"
     fi
 }
 
@@ -149,6 +174,30 @@ prefs_value_any() {
         fi
     done
     return 1
+}
+
+# True for defaults/plist boolean-ish values (1/TRUE/true/YES/yes).
+prefs_is_truthy() {
+    case "${1}" in
+        1|TRUE|True|true|YES|Yes|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# Normalize a prefs value to 0/1; empty → default (second arg, default 0).
+prefs_bool_01() {
+    local raw="${1:-}"
+    local default="${2:-0}"
+
+    if [[ -z "${raw}" ]]; then
+        echo "${default}"
+        return 0
+    fi
+    if prefs_is_truthy "${raw}"; then
+        echo "1"
+    else
+        echo "0"
+    fi
 }
 
 write_output() {
@@ -252,20 +301,38 @@ fi
 workflow_zero_date=$(echo "${workflow_zero_date_start}" | while read -r date; do
     normalize_super_date "$date"
 done)
-workflow_zero_version=$(prefs_value WorkflowZeroDateMacOSVersion)
+# WorkflowZeroDateMacOSVersion and DownloadedMacOSASULastStartup are gone in 6.x — do not collect.
 downloaded_label=$(prefs_value_any MacOSMSULabelDownloaded MacOSInstallerDownloaded DownloadedMacOSASULabel)
-downloaded_last_startup=$(prefs_value DownloadedMacOSASULastStartup)
 deadline_focus=$(prefs_value DeadlineDaysFocus)
 deadline_hard=$(prefs_value DeadlineDaysHard)
 deadline_soft=$(prefs_value DeadlineDaysSoft)
-auth_save_password=$(prefs_value AuthAskUserToSavePassword || echo "0")
-install_major_upgrades=$(prefs_value InstallMacOSMajorUpgrades || echo "0")
+auth_save_password=$(prefs_bool_01 "$(prefs_value AuthAskUserToSavePassword)" 0)
+install_major_upgrades=$(prefs_bool_01 "$(prefs_value InstallMacOSMajorUpgrades)" 0)
 install_major_version_target=$(prefs_value InstallMacOSMajorVersionTarget)
-install_non_system=$(prefs_value InstallNonSystemUpdatesWithoutRestarting)
-# v6: InstallRapidSecurityResponses removed → InstallMacOSBSIUpdates
-install_rapid_responses=$(prefs_value_any InstallMacOSBSIUpdates InstallRapidSecurityResponses || echo "0")
-# v6: ScheduleZeroDateRelease removed (SOFA-integrated); still report if present on 5.x / legacy profiles
-schedule_zero_date_release=$(prefs_value ScheduleZeroDateRelease || echo "0")
+install_non_system=$(prefs_bool_01 "$(prefs_value InstallNonSystemUpdatesWithoutRestarting)" 0)
+# v6: InstallRapidSecurityResponses removed → InstallMacOSBSIUpdates (column name kept for schema)
+install_rapid_responses=$(prefs_bool_01 "$(prefs_value_any InstallMacOSBSIUpdates InstallRapidSecurityResponses)" 0)
+# Apple Zero Date: 5.x ScheduleZeroDateRelease, else invert 6.x ScheduleZeroDateDisableSOFA,
+# else default ON for Super 6.x (SOFA zero-date is the default workflow).
+schedule_zero_date_release_raw=$(prefs_value ScheduleZeroDateRelease)
+schedule_zero_date_disable_sofa=$(prefs_value ScheduleZeroDateDisableSOFA)
+if [[ -n "${schedule_zero_date_release_raw}" ]]; then
+    schedule_zero_date_release=$(prefs_bool_01 "${schedule_zero_date_release_raw}" 0)
+elif [[ -n "${schedule_zero_date_disable_sofa}" ]]; then
+    if prefs_is_truthy "${schedule_zero_date_disable_sofa}"; then
+        schedule_zero_date_release="0"
+    else
+        schedule_zero_date_release="1"
+    fi
+elif [[ "${version}" == 6.* ]] \
+    || [[ "${PREFS_FILE}" == "/Library/Preferences/com.macjutsu.super.plist" ]] \
+    || [[ "${PREFS_FILE}" == *"/Application Support/super/"* ]]; then
+    # 6.x default workflow uses SOFA release zero dates.
+    schedule_zero_date_release="1"
+else
+    schedule_zero_date_release="0"
+fi
+workflow_only_ddm=$(prefs_bool_01 "$(prefs_value WorkflowOnlyDDMEnforcement)" 0)
 workflow_target=$(prefs_value WorkflowTarget)
 # Absolute date deadlines (not days-from-zero). Keys are DeadlineDate*, not DeadlineDays*Date.
 soft_deadline_date=$(normalize_super_date "$(prefs_value DeadlineDateSoft)")
@@ -313,9 +380,7 @@ fi
     write_output "macosnewestmarketingnamecache" "${macos_marketing_cache}"
     write_output "nextautolaunch" "${next_launch}"
     write_output "workflowzerodateautomatic" "${workflow_zero_date}"
-    write_output "workflowzerodatemacosversion" "${workflow_zero_version}"
     write_output "downloadedmacosasulabel" "${downloaded_label}"
-    write_output "dloadedmacosasulaststartup" "${downloaded_last_startup}"
 
     # Conditional writes
     write_output "deadlinedaysfocus" "${deadline_focus}"
@@ -327,6 +392,7 @@ fi
     write_output "installnonsystemupdateswithoutrestarting" "${install_non_system}"
     write_output "installrapidsecurityresponses" "${install_rapid_responses}"
     write_output "schedulezerodaterelease" "${schedule_zero_date_release}"
+    write_output "workflowonlyddmenforcement" "${workflow_only_ddm}"
     write_output "workflowtarget" "${workflow_target}"
     write_output "deadlinedayssoftdate" "${soft_deadline_date}"
     write_output "deadlinedaysharddate" "${hard_deadline_date}"

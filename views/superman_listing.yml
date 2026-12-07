@@ -55,6 +55,10 @@ table:
         i18n_header: superman.column.schedulezerodaterelease
         filter: schedulezerodaterelease_filter
         formatter: supermanYesNo
+    -   column: superman.workflowonlyddmenforcement
+        i18n_header: superman.column.workflowonlyddmenforcement
+        filter: workflowonlyddmenforcement_filter
+        formatter: supermanYesNo
     -   column: superman.installmacosmajortarget
         i18n_header: superman.column.installmacosmajortarget
         filter: installmacosmajortarget_filter

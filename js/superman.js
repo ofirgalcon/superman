@@ -28,6 +28,7 @@ var supermanShortStatusClass = function(value) {
         case 'Download':
         case 'Running':
         case 'Startup':
+        case 'DDM':
             return 'info';
         case 'Inactive':
         case 'Other':
@@ -147,6 +148,20 @@ var authaskusertosavepassword_filter = function(colNumber, d){
         // Add column specific search
         d.columns[colNumber].search.value = '= 1';
         // Clear global search
+        d.search.value = '';
+    }
+}
+
+var workflowonlyddmenforcement_filter = function(colNumber, d){
+    if(d.search.value.match(/^ddm_only_off$/))
+    {
+        d.columns[colNumber].search.value = '= 0';
+        d.search.value = '';
+    }
+
+    if(d.search.value.match(/^ddm_only_on$/))
+    {
+        d.columns[colNumber].search.value = '= 1';
         d.search.value = '';
     }
 }

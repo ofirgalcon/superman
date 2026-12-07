@@ -48,7 +48,8 @@ class Superman_controller extends Module_controller
                 'installmacosmajorupgrades', 'installnonsystemupdateswithoutrestarting',
                 'installrapidsecurityresponses', 'shortstatus', 'workflowtarget',
                 'deadlinedayssoftdate', 'deadlinedaysharddate', 'statustimestamp',
-                'schedulezerodaterelease', 'installmacosmajortarget'
+                'schedulezerodaterelease', 'installmacosmajortarget',
+                'workflowonlyddmenforcement'
             ];
             
             if (!in_array($column, $allowed_columns, true)) {
@@ -114,6 +115,7 @@ class Superman_controller extends Module_controller
             case 'Download':
             case 'Running':
             case 'Startup':
+            case 'DDM':
                 return 'info';
             case 'Inactive':
             case 'Other':
@@ -171,7 +173,7 @@ class Superman_controller extends Module_controller
             $allowed_columns = [
                 'enabled', 'authaskusertosavepassword', 'installmacosmajorupgrades',
                 'installnonsystemupdateswithoutrestarting', 'installrapidsecurityresponses',
-                'schedulezerodaterelease'
+                'schedulezerodaterelease', 'workflowonlyddmenforcement'
             ];
             
             if (!in_array($column, $allowed_columns, true)) {

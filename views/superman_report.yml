@@ -10,9 +10,10 @@ row2:
   superman_deadlinedayssoftdate:
   superman_deadlinedaysharddate:
 row3:
-  # Pending / major target / status / version
+  # Pending / major target / DDM-only / status / version
   superman_targetmacosversion:
   superman_installmacosmajortarget:
+  superman_workflowonlyddmenforcement:
   superman_shortstatus:
   superman_version:
   # superman_macosnewestmarketingnamecache:
