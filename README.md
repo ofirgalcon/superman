@@ -7,9 +7,17 @@ Compatible with super **5.x** and **6.x** (paths, BSI key rename, Apple Zero Dat
 
 Data can be viewed under the Superman tab on the client details page, the Superman listing, or Superman report widgets.
 
+## Installation
+
+This module reports on an existing [super](https://github.com/Macjutsu/super) installation; it does not install super.
+
+1. Install as `ofirgalcon/superman` into `local/modules/superman` (or via Composer, copy/link it into `local/modules/superman` or add its vendor path to `MODULE_SEARCH_PATHS` — stock MunkiReport 5 does not scan `vendor/ofirgalcon` by default). Add `superman` to `MODULES` in `.env` and run `php please migrate` (current migrations add the DDM fields and the short-status backfill).
+2. Rebuild/reinstall the MunkiReport client package so Macs download the preflight collector (script version 16 in v1.3.0). Server deploy alone does not update existing Macs.
+3. Verify after a check-in: the Superman tab/listing shows version and status. Rows without a version are excluded from the listing.
+
 ## Table Schema
 
-* enabled - BOOLEAN - Installed and LaunchDaemon loaded, unless `NextAutoLaunch` is `FALSE`/`false` (relaunch disabled). Empty schedule still counts as On (matches super-starter).
+* enabled - BOOLEAN - Installed and LaunchDaemon loaded, unless `NextAutoLaunch` is `FALSE`/`false` (relaunch disabled). Empty schedule still counts as On (matches super-starter). A populated report also requires the LaunchDaemon plist on disk; without readable Super runtime preferences the collector writes an empty report (not Off), and rows without a version are excluded from the listing.
 * superstatus - TEXT - Full status payload
 * shortstatus - VARCHAR(255) - Derived server-side from SuperStatus (Complete, Failed, Inactive, Pending, Deferred, Authentication, Storage, Power Required, No User, Check Failed, Download Failed, Install Failed, Installer Failed, Dialog, Download, Running, Startup, DDM, Other)
 * version - VARCHAR(255) - Superman version
@@ -34,4 +42,4 @@ Data can be viewed under the Superman tab on the client details page, the Superm
 * schedulezerodaterelease - BOOLEAN - Apple Zero Date (5.x `ScheduleZeroDateRelease`; 6.x inverted `ScheduleZeroDateDisableSOFA`, else ON when SuperVersion is 6.x)
 * workflowonlyddmenforcement - BOOLEAN - Wait for enforced macOS update declaration only (`WorkflowOnlyDDMEnforcement`)
 * installmacosmajortarget - INTEGER - Major version target
-* superlog - TEXT - Superman log content
+* superlog - TEXT - Filtered Superman log excerpt (from the last `SUPER STARTUP` marker, capped at 60,000 bytes; empty if the log or marker is unreadable) — not the full log file
