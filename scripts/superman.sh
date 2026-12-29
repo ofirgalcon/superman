@@ -4,7 +4,7 @@
 # Compatible with super 5.x (/Library/Management/super) and 6.x
 # (/Library/Application Support/super + /Library/Preferences).
 # Author: Ofir
-# Version: 16
+# Version: 18
 
 # --- Configuration ---
 SCRIPT_DIR=$(dirname "$0")
@@ -232,6 +232,48 @@ normalize_super_date() {
     echo "${raw}"
 }
 
+# Effective soft/hard deadline date for the Soft/Hard Deadline columns.
+# Super has three deadline families (count / days / absolute date). For dates:
+# 1) absolute prefs DeadlineDateSoft|Hard
+# 2) Super-computed DeadlineDaysSoftDate|HardDate (days after zero; written mid-workflow)
+# 3) client-side zero date + DeadlineDaysSoft|Hard when both are present
+# Count deadlines have no calendar date. SoftDate/HardDate are cleared when the
+# workflow resets, so empty Soft/Hard Deadline after Complete is expected.
+resolve_deadline_date() {
+    local absolute_key="$1"
+    local computed_key="$2"
+    local days="${3:-}"
+    local zero_date="${4:-}"
+    local value=""
+    local zero_day=""
+
+    value=$(normalize_super_date "$(prefs_value "${absolute_key}")")
+    if [[ -n "${value}" ]]; then
+        echo "${value}"
+        return 0
+    fi
+
+    value=$(normalize_super_date "$(prefs_value "${computed_key}")")
+    if [[ -n "${value}" ]]; then
+        echo "${value}"
+        return 0
+    fi
+
+    if [[ -n "${days}" ]] && [[ "${days}" =~ ^[0-9]+$ ]] && [[ -n "${zero_date}" ]]; then
+        zero_day="${zero_date%% *}"
+        zero_day="${zero_day%%T*}"
+        zero_day="${zero_day:0:10}"
+        if [[ "${zero_day}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            # Explicit midnight — bare %Y-%m-%d fills time from the current clock.
+            value=$(date -j -f "%Y-%m-%d %H:%M:%S" -v+"${days}"d "${zero_day} 00:00:00" "+%Y-%m-%d %H:%M:%S" 2>/dev/null) && {
+                echo "${value}"
+                return 0
+            }
+        fi
+    fi
+    return 0
+}
+
 # shortstatus is derived server-side from superstatus (Superman_model::deriveShortStatus).
 
 # Best-effort newest macOS from SOFA cache when preference caches are absent (common on 6.x).
@@ -268,9 +310,12 @@ if super_is_installed; then
     SUPER_INSTALLED="1"
 fi
 
-if [[ -z "${PREFS_FILE}" ]]; then
-    # No prefs: clear report. Do not write enabled=0 alone — that inflated the
-    # Off widget while the listing (not_null version) hid those clients.
+# Local prefs are written by the super app; MDM may only ship Managed Preferences.
+# Still collect when managed prefs exist (common before first run / without install).
+if [[ -z "${PREFS_FILE}" ]] \
+    && { [[ ! -f "${MANAGED_PREFS_FILE}" ]] || [[ ! -r "${MANAGED_PREFS_FILE}" ]]; }; then
+    # No prefs at all: clear report. Do not write enabled=0 alone — that inflated
+    # the Off widget while the listing (not_null version) hid those clients.
     : > "${OUTPUT_FILE}" 2>/dev/null
     exit 0
 fi
@@ -334,9 +379,10 @@ else
 fi
 workflow_only_ddm=$(prefs_bool_01 "$(prefs_value WorkflowOnlyDDMEnforcement)" 0)
 workflow_target=$(prefs_value WorkflowTarget)
-# Absolute date deadlines (not days-from-zero). Keys are DeadlineDate*, not DeadlineDays*Date.
-soft_deadline_date=$(normalize_super_date "$(prefs_value DeadlineDateSoft)")
-hard_deadline_date=$(normalize_super_date "$(prefs_value DeadlineDateHard)")
+# Soft/Hard Deadline columns: absolute date prefs, else Super's days→date cache,
+# else zero date + DeadlineDays* (see resolve_deadline_date).
+soft_deadline_date=$(resolve_deadline_date DeadlineDateSoft DeadlineDaysSoftDate "${deadline_soft}" "${workflow_zero_date}")
+hard_deadline_date=$(resolve_deadline_date DeadlineDateHard DeadlineDaysHardDate "${deadline_hard}" "${workflow_zero_date}")
 
 # Extract and remove timestamp from superstatus
 # Super writes: "$(date +"%a %b %d %T"): <message>" via log_status().

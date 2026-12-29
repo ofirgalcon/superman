@@ -6,11 +6,11 @@ i18n_tooltip: "superman.widget.workflowonlyddmenforcement_tooltip"
 icon: fa-shield
 listing_link: /show/listing/superman/superman
 buttons:
-  - label: "0"
-    i18n_label: off
-    class: btn-danger
-    search_component: ddm_only_off
   - label: "1"
     i18n_label: on
     class: btn-success
     search_component: ddm_only_on
+  - label: "0"
+    i18n_label: off
+    class: btn-default
+    search_component: ddm_only_off

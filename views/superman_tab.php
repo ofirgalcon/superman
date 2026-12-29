@@ -94,9 +94,13 @@ $(document).on('appReady', function(){
                 var on = val === true || val === 1 || val === '1';
                 var off = val === false || val === 0 || val === '0';
                 if (on || off) {
+                    // DDM-only Off is the normal mode — not a failure (default, not danger).
+                    var offClass = (key === 'workflowonlyddmenforcement')
+                        ? 'label label-default'
+                        : 'label label-danger';
                     td.append(
                         $('<span>')
-                            .addClass(on ? 'label label-success' : 'label label-danger')
+                            .addClass(on ? 'label label-success' : offClass)
                             .text(i18n.t(on ? 'yes' : 'no'))
                     );
                 } else if (val !== null && val !== undefined && val !== '') {

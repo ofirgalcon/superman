@@ -194,6 +194,19 @@ var supermanYesNo = function(colNumber, row){
     col.html(colvar)
 }
 
+// DDM Enforcement Only: Off is normal (not a failure) — grey No, green Yes.
+var supermanDdmOnlyYesNo = function(colNumber, row){
+    var col = $('td:eq('+colNumber+')', row),
+        colvar = col.text().trim();
+    if (colvar === '1') {
+        col.html('<span class="label label-success">'+i18n.t('Yes')+'</span>');
+    } else if (colvar === '0') {
+        col.html('<span class="label label-default">'+i18n.t('No')+'</span>');
+    } else {
+        col.html('');
+    }
+}
+
 // Empty/unknown stays blank; only explicit 0/1 show No/Yes.
 var supermanEnabledYesNo = function(colNumber, row){
     var col = $('td:eq('+colNumber+')', row),

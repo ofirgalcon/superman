@@ -2,5 +2,6 @@
     "name": "ofirgalcon/superman",
     "description": "S.U.P.E.R.M.A.N. module for MunkiReport.",
     "license": "MIT",
+    "version": "1.4.0",
     "homepage": "https://github.com/ofirgalcon/superman"
 }
